@@ -1,0 +1,4 @@
+﻿username,password,expect_success
+tomsmith,SuperSecretPassword!,true
+tomsmith,wrong,false
+wrong,SuperSecretPassword!,false

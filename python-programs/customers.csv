@@ -1,0 +1,6 @@
+﻿CustomerID,FirstName,LastName,Email,City
+101,John,Doe,john.doe@example.com,New York
+102,Emma,Smith,emma.smith@example.com,London
+103,Raj,Kumar,raj.kumar@example.com,Bangalore
+104,Sophia,Johnson,sophia.johnson@example.com,Sydney
+105,Liam,Brown,liam.brown@example.com,Toronto

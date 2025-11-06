@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mock Customers</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 16px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+    #toast { display:none; margin-top: 8px; color: #155724; background: #d4edda; padding: 8px; border: 1px solid #c3e6cb;}
+    .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .controls input { padding:6px; }
+    .controls button { padding:6px 10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>Customers</h1>
+  <div class="controls">
+    <label>Email Search: <input id="search_email" /></label>
+    <button id="btn_search">Search</button>
+    <button id="btn_reset">Reset</button>
+  </div>
+
+  <div class="controls" style="margin-top:8px">
+    <input id="first_name" placeholder="First Name" />
+    <input id="last_name" placeholder="Last Name" />
+    <input id="email" placeholder="Email" />
+    <input id="city" placeholder="City" />
+    <button id="btn_add">Add Customer</button>
+  </div>
+
+  <div id="toast">Saved!</div>
+
+  <table id="grid">
+    <thead>
+      <tr><th>First</th><th>Last</th><th>Email</th><th>City</th></tr>
+    </thead>
+    <tbody id="grid_body">
+      <tr><td>John</td><td>Doe</td><td>john.doe@example.com</td><td>New York</td></tr>
+      <tr><td>Emma</td><td>Smith</td><td>emma.smith@example.com</td><td>London</td></tr>
+      <tr><td>Raj</td><td>Kumar</td><td>raj.kumar@example.com</td><td>Mumbai</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    const body = document.getElementById('grid_body');
+    const rows = () => Array.from(body.querySelectorAll('tr'));
+    const search = document.getElementById('search_email');
+    const btnSearch = document.getElementById('btn_search');
+    const btnReset = document.getElementById('btn_reset');
+    const toast = document.getElementById('toast');
+
+    function render(filterEmail) {
+      rows().forEach(r => {
+        const email = r.children[2].textContent.toLowerCase();
+        r.style.display = (!filterEmail || email.includes(filterEmail.toLowerCase())) ? '' : 'none';
+      });
+    }
+    btnSearch.addEventListener('click', () => render(search.value));
+    btnReset.addEventListener('click', () => { search.value=''; render(''); });
+
+    // Add customer
+    const f = id => document.getElementById(id);
+    document.getElementById('btn_add').addEventListener('click', () => {
+      const fn = f('first_name').value.trim();
+      const ln = f('last_name').value.trim();
+      const em = f('email').value.trim();
+      const ct = f('city').value.trim();
+      if (!fn || !ln || !em) { alert('First, Last, Email are required'); return; }
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${fn}</td><td>${ln}</td><td>${em}</td><td>${ct}</td>`;
+      body.appendChild(tr);
+      toast.style.display='block';
+      setTimeout(()=>toast.style.display='none', 900);
+    });
+
+    // initial
+    render('');
+  </script>
+</body>
+</html>
